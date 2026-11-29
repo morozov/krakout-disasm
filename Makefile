@@ -28,24 +28,40 @@ $(LEVEL_RENDERS): tools/render_levels.py $(BIN)
 	python3 tools/render_levels.py $(BIN) $(SITE_RENDERS)/levels/krakout
 	@touch $@
 
-KRAKOUT_II_T2S = $(SRC)/krakout-ii.t2s
+# The modifications of Krakout, each loaded from its own tape.
+VARIANTS = krakout-ii krakout-3 krakout-4 krakout-5
+
+# A variant's snapshot, its program image and its level renders. The image is
+# extracted at the game image's ORG and SIZE, so tools/render_levels.py reads a
+# variant's tables at Krakout's addresses.
+define VARIANT_RULES
+$(BUILD)/$(1).z80: $(SRC)/$(1).t2s
+	@mkdir -p $$(dir $$@)
+	$$(TAP2SNA) @$$< $$@
+
+$(BUILD)/$(1).bin: $(BUILD)/$(1).z80
+	$$(SITE_HOME)/extract_bytes.py $$< $$(ORG) $$(SIZE) $$@
+
+$(STAMPS)/levels-$(1).stamp: tools/render_levels.py $(BUILD)/$(1).bin
+	@mkdir -p $$(dir $$@)
+	python3 tools/render_levels.py $(BUILD)/$(1).bin $$(SITE_RENDERS)/levels/$(1)
+	@touch $$@
+endef
+$(foreach v,$(VARIANTS),$(eval $(call VARIANT_RULES,$(v))))
+
+VARIANT_LEVEL_RENDERS = $(VARIANTS:%=$(STAMPS)/levels-%.stamp)
+
+# A variant whose page renders its own graphics gets an overlay: the ref section
+# [<variant>-overlay], whose pokes turn Krakout's image into the variant's.
+OVERLAY_VARIANTS = krakout-3
+OVERLAYS = $(OVERLAY_VARIANTS:%=$(BUILD)/%-overlay.ref)
+
+$(BUILD)/%-overlay.ref: $(BIN) $(BUILD)/%.bin $(SITE_HOME)/overlay_ref.py
+	$(SITE_HOME)/overlay_ref.py $(BIN) $(BUILD)/$*.bin $(ORG) $*-overlay $@
+
+HTML_REFS += $(OVERLAYS)
 KRAKOUT_II_Z80 = $(BUILD)/krakout-ii.z80
 KRAKOUT_II_BIN = $(BUILD)/krakout-ii.bin
-KRAKOUT_II_LEVEL_RENDERS = $(STAMPS)/levels-krakout-ii.stamp
-
-$(KRAKOUT_II_Z80): $(KRAKOUT_II_T2S)
-	@mkdir -p $(dir $@)
-	$(TAP2SNA) @$(KRAKOUT_II_T2S) $@
-
-# Extracted at the game image's ORG and SIZE, so tools/render_levels.py reads
-# Krakout II's tables at Krakout's addresses.
-$(KRAKOUT_II_BIN): $(KRAKOUT_II_Z80)
-	$(SITE_HOME)/extract_bytes.py $(KRAKOUT_II_Z80) $(ORG) $(SIZE) $@
-
-$(KRAKOUT_II_LEVEL_RENDERS): tools/render_levels.py $(KRAKOUT_II_BIN)
-	@mkdir -p $(dir $@)
-	python3 tools/render_levels.py $(KRAKOUT_II_BIN) $(SITE_RENDERS)/levels/krakout-ii
-	@touch $@
 
 KRAKOUT_II_SCREEN = $(SITE_RENDERS)/krakout-ii-loading-screen.png
 
@@ -85,7 +101,7 @@ $(DOUBLE_FONT) &: $(BIN) $(SITE_HOME)/render/font.py
 	    --id 'Krakout Double;Gremlin Graphics 1987;extracted' --out $(SITE_RENDERS)/krakout-font-double
 
 # The rendered site files, which the framework's stamp rule does not list.
-$(HTML_DIR)/.stamp: $(FONT) $(DOUBLE_FONT) $(PAGE_FRAME) $(LEVEL_RENDERS) $(KRAKOUT_II_LEVEL_RENDERS) \
+$(HTML_DIR)/.stamp: $(FONT) $(DOUBLE_FONT) $(PAGE_FRAME) $(LEVEL_RENDERS) $(VARIANT_LEVEL_RENDERS) $(OVERLAYS) \
              $(KRAKOUT_II_ICON) $(KRAKOUT_II_SCREEN)
 
 ifdef SKILL_HOME

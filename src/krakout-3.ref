@@ -1,0 +1,624 @@
+[Page:krakout-3]
+PageContent=#INCLUDE(Krakout3Content)
+
+[Krakout3Content]
+<h2 class="ref-section" id="the-release">The release</h2>
+
+<div class="paragraph">
+Krakout 3 is a 1993 modification of this game by WLD/Belozersky of Russia
+(<a href="https://spectrumcomputing.co.uk/entry/35832/ZX-Spectrum/Krakout_3">ZXDB entry 35832</a>).
+</div>
+
+<div class="paragraph">
+Its #R$6754(level layouts), #R$86F8(spawn cells) and #R$8888(wave scripts) differ
+from this game's. So do the pictures of some of its bricks and inhabitants.
+#R$B9D2(The routine that draws the object pool) carries the one-byte change of
+#LINK(krakout-ii#the-release)(Krakout II).
+</div>
+
+#PUSHS #INCLUDE(krakout-3-overlay)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DDB0;$DDB8;$DDC0;$DE60)(*krakout-3-brick-solid)
+#UDGARRAY2,65,3,tindex=1,alpha=0($DDC8;$DDD0;$DDD8;$DDE0)(*krakout-3-brick-window)
+#UDGARRAY2,66,3,tindex=1,alpha=0($DDE8;$DDF0;$DDF8;$DE00)(*krakout-3-brick-rounded)
+#UDGARRAY2,66,3,tindex=1,alpha=0($DE08;$DE10;$DE18;$DE20)(*krakout-3-brick-ornate)
+#UDGARRAY2,65,3,tindex=1,alpha=0($DD98;$DDA0;$DDA8;$DE60)(*krakout-3-brick-angry-face)
+#UDGARRAY2,66,3,tindex=1,alpha=0($DD28;$DD30;$DD38;$DD40)(*krakout-3-brick-hatched)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DAF8;$DAD0;$DB00;$DB08)(*krakout-3-silver-1-unhit)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DAF0;$DAD0;$DB00;$DB08)(*krakout-3-silver-1-hit-once)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DAE8;$DAD0;$DB00;$DB08)(*krakout-3-silver-1-hit-twice)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DB18;$DAD0;$DAD8;$DAE0)(*krakout-3-silver-2-unhit)
+#UDGARRAY2,69,3,tindex=1,alpha=0($DB10;$DAD0;$DAD8;$DAE0)(*krakout-3-silver-2-hit-once)
+#UDGARRAY2,69,2,tindex=1,alpha=0($D908;$D910;$D918;$D920)(*krakout-3-corner)
+#UDGARRAY2,7,3,tindex=1,alpha=0($DCA8,$46;$DCB0,$44;$DCB8,$46;$DCC0,$44)(*krakout-3-slowball-0)
+#UDGARRAY2,7,3,tindex=1,alpha=0($DCC8,$46;$DCD0,$44;$DCD8,$46;$DCE0,$44)(*krakout-3-slowball-1)
+#UDGARRAY2,7,3,tindex=1,alpha=0($DCE8,$46;$DCF0,$44;$DCF8,$46;$DD00,$44)(*krakout-3-slowball-2)
+#UDGARRAY2,7,3,tindex=1,alpha=0($DD08,$46;$DD10,$44;$DD18,$46;$DD20,$44)(*krakout-3-slowball-3)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E061,,2;$E060,,2;$E071,,2;$E070,,2)(*krakout-3-mortar-shell-1)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E081,,2;$E080,,2;$E091,,2;$E090,,2)(*krakout-3-mortar-shell-2)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E0A1,,2;$E0A0,,2;$E0B1,,2;$E0B0,,2)(*krakout-3-mortar-shell-3)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E0C1,,2;$E0C0,,2;$E0D1,,2;$E0D0,,2)(*krakout-3-mortar-shell-4)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E521,,2;$E520,,2;$E531,,2;$E530,,2)(*krakout-3-cartwheel-1)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E541,,2;$E540,,2;$E551,,2;$E550,,2)(*krakout-3-cartwheel-2)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E901,,2;$E900,,2;$E911,,2;$E910,,2)(*krakout-3-firework-1)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E921,,2;$E920,,2;$E931,,2;$E930,,2)(*krakout-3-firework-2)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E941,,2;$E940,,2;$E951,,2;$E950,,2)(*krakout-3-firework-3)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E961,,2;$E960,,2;$E971,,2;$E970,,2)(*krakout-3-firework-4)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E981,,2;$E980,,2;$E991,,2;$E990,,2)(*krakout-3-eye-1)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E9A1,,2;$E9A0,,2;$E9B1,,2;$E9B0,,2)(*krakout-3-eye-2)
+#UDGARRAY2,7,3,2,tindex=1,alpha=0($E9C1,,2;$E9C0,,2;$E9D1,,2;$E9D0,,2)(*krakout-3-eye-3)
+#POPS
+
+<h2 class="ref-section" id="the-bricks">The bricks</h2>
+
+<div class="paragraph">
+Krakout 3 draws these brick designs with tile glyphs of its own. The slot codes,
+the #R$9191(colors) and the #R$AB1B(durability classes) stay as in this game, with
+one color changed. The ornate brick in blue ink becomes black ink on black paper.
+</div>
+
+<div class="paragraph">
+Only one group of the plain solid bricks takes a new face. The prize bricks and
+the other plain solid bricks keep this game's solid face, so in Krakout 3 they
+look different from that group.
+</div>
+
+#UDGTABLE(default)
+{ =h Design | =h Slot codes | =h Krakout | =h Krakout 3 }
+{ solid, plain | $4A–$50 | #UDGARRAY2,69,3,tindex=1,alpha=0($DDB0;$DDB8;$DDC0;$DE60)(krakout-3-was-brick-solid) | #FRAMES(krakout-3-brick-solid)(krakout-3-brick-solid) }
+{ window | $51–$57 | #UDGARRAY2,65,3,tindex=1,alpha=0($DDC8;$DDD0;$DDD8;$DDE0)(krakout-3-was-brick-window) | #FRAMES(krakout-3-brick-window)(krakout-3-brick-window) }
+{ rounded | $58–$5E | #UDGARRAY2,66,3,tindex=1,alpha=0($DDE8;$DDF0;$DDF8;$DE00)(krakout-3-was-brick-rounded) | #FRAMES(krakout-3-brick-rounded)(krakout-3-brick-rounded) }
+{ ornate | $5F–$65 | #UDGARRAY2,66,3,tindex=1,alpha=0($DE08;$DE10;$DE18;$DE20)(krakout-3-was-brick-ornate) | #FRAMES(krakout-3-brick-ornate)(krakout-3-brick-ornate) }
+{ angry face | $66–$6C | #UDGARRAY2,65,3,tindex=1,alpha=0($DD98;$DDA0;$DDA8;$DCA0)(krakout-3-was-brick-angry-face) | #FRAMES(krakout-3-brick-angry-face)(krakout-3-brick-angry-face) }
+{ hatched | $6D–$73 | #UDGARRAY2,66,3,tindex=1,alpha=0($DD28;$DD30;$DD38;$DD40)(krakout-3-was-brick-hatched) | #FRAMES(krakout-3-brick-hatched)(krakout-3-brick-hatched) }
+{ <b>silver-1</b> | $02 | #UDGARRAY2,69,3,tindex=1,alpha=0($DAF8;$DAD0;$DB00;$DB08)(krakout-3-was-silver-1-unhit)#UDGARRAY2,69,3,tindex=1,alpha=0($DAF0;$DAD0;$DB00;$DB08)(krakout-3-was-silver-1-hit-once)#UDGARRAY2,69,3,tindex=1,alpha=0($DAE8;$DAD0;$DB00;$DB08)(krakout-3-was-silver-1-hit-twice) | #FRAMES(krakout-3-silver-1-unhit)(krakout-3-silver-1-unhit)#FRAMES(krakout-3-silver-1-hit-once)(krakout-3-silver-1-hit-once)#FRAMES(krakout-3-silver-1-hit-twice)(krakout-3-silver-1-hit-twice) }
+{ <b>silver-2</b> | $03 | #UDGARRAY2,69,3,tindex=1,alpha=0($DB18;$DAD0;$DAD8;$DAE0)(krakout-3-was-silver-2-unhit)#UDGARRAY2,69,3,tindex=1,alpha=0($DB10;$DAD0;$DAD8;$DAE0)(krakout-3-was-silver-2-hit-once) | #FRAMES(krakout-3-silver-2-unhit)(krakout-3-silver-2-unhit)#FRAMES(krakout-3-silver-2-hit-once)(krakout-3-silver-2-hit-once) }
+TABLE#
+
+<div class="paragraph">
+A double-score prize brick plays the #R$AC31(golden-brick gleam) where this game
+plays the double-score reveal. The gleam leaves the golden brick's face in the
+cell, and the brick becomes a golden brick. The double-score prize never appears.
+</div>
+
+<div class="paragraph">
+The slow-ball prize glyph and the top-left #R$9610(corner block) of the
+playfield also have glyphs of their own:
+</div>
+
+#UDGTABLE(default)
+{ =h Picture | =h Krakout | =h Krakout 3 }
+{ slow-ball prize | <img alt="slow ball" src="images/udgs/slowball.png" /> | #FRAMES(krakout-3-slowball-0,6;krakout-3-slowball-1,6;krakout-3-slowball-2,6;krakout-3-slowball-3,6)(krakout-3-slowball) }
+{ top-left corner | <img alt="top-left corner" src="images/udgs/corner_tl.png" /> | #FRAMES(krakout-3-corner)(krakout-3-corner) }
+TABLE#
+
+<h2 class="ref-section" id="the-inhabitants">The inhabitants</h2>
+
+<div class="paragraph">
+Krakout 3 redraws the sprites of some of this game's inhabitants as new
+inhabitants. Each new inhabitant behaves as the inhabitant it replaces. The
+firework, the cartwheel and the eye also play #R$9564(frame sequences) of their own.
+</div>
+
+<div class="paragraph">
+The cartwheel replaces the UFO. Krakout 3's wave scripts spawn it, while this
+game's wave scripts #LINK(UnusedResources#ufo)(never spawn the UFO).
+</div>
+
+#UDGTABLE(default mirror)
+{ =h,c2 Krakout | =h,c2 Krakout 3 }
+{ #LINK(Graphics#obj-diamond)(diamond) | <img alt="diamond" src="images/udgs/diamond.png" /> | #FRAMES(krakout-3-firework-1,4;krakout-3-firework-2,4;krakout-3-firework-3,4;krakout-3-firework-4,4)(krakout-3-firework) | firework }
+{ #LINK(Graphics#obj-ufo)(UFO) | <img alt="UFO" src="images/udgs/ufo.png" /> | #FRAMES(krakout-3-cartwheel-1,4;krakout-3-cartwheel-2,4)(krakout-3-cartwheel) | cartwheel }
+{ #LINK(Graphics#obj-capsule)(capsule) | <img alt="capsule" src="images/udgs/capsule.png" /> | #FRAMES(krakout-3-mortar-shell-1,8;krakout-3-mortar-shell-2,8;krakout-3-mortar-shell-3,8;krakout-3-mortar-shell-4,8)(krakout-3-mortar-shell) | mortar shell }
+{ #LINK(Graphics#obj-dart)(dart) | <img alt="dart" src="images/udgs/dart.png" /> | #FRAMES(krakout-3-eye-1,20;krakout-3-eye-2,4;krakout-3-eye-3,4;krakout-3-eye-2,4)(krakout-3-eye) | eye }
+TABLE#
+
+<h2 class="ref-section" id="level-by-level">Level by level</h2>
+
+<div class="paragraph">
+One card per level, in level order, set as on the #LINK(Levels)(level set)
+page. The level pictures use Krakout 3's brick glyphs, and the icons its
+inhabitants.
+</div>
+
+<div class="level-grid">
+<div class="level-card">
+<div class="level-number">Level 1</div>
+<div class="level-field"><img alt="Level 1 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-00.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 2</div>
+<div class="level-field"><img alt="Level 2 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-01.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;5</span><span class="pool-none">empty&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 3</div>
+<div class="level-field"><img alt="Level 3 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-02.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 4</div>
+<div class="level-field"><img alt="Level 4 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-03.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;5</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span><span class="pool-none">empty&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 5</div>
+<div class="level-field"><img alt="Level 5 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-04.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 6</div>
+<div class="level-field"><img alt="Level 6 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-05.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 7</div>
+<div class="level-field"><img alt="Level 7 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-06.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 8</div>
+<div class="level-field"><img alt="Level 8 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-07.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 9</div>
+<div class="level-field"><img alt="Level 9 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-08.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 10</div>
+<div class="level-field"><img alt="Level 10 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-09.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/warp_gate.png" alt="warp gate" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 11</div>
+<div class="level-field"><img alt="Level 11 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-10.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;1</span><span class="pool-none">empty&#215;7</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 12</div>
+<div class="level-field"><img alt="Level 12 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-11.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 13</div>
+<div class="level-field"><img alt="Level 13 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-12.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 14</div>
+<div class="level-field"><img alt="Level 14 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-13.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 15</div>
+<div class="level-field"><img alt="Level 15 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-14.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 16</div>
+<div class="level-field"><img alt="Level 16 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-15.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/wheel.png" alt="wheel" width="24" height="24" />&#215;3</span><span class="pool-none">empty&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 17</div>
+<div class="level-field"><img alt="Level 17 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-16.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 18</div>
+<div class="level-field"><img alt="Level 18 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-17.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 19</div>
+<div class="level-field"><img alt="Level 19 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-18.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;7</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 20</div>
+<div class="level-field"><img alt="Level 20 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-19.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 21</div>
+<div class="level-field"><img alt="Level 21 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-20.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 22</div>
+<div class="level-field"><img alt="Level 22 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-21.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 23</div>
+<div class="level-field"><img alt="Level 23 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-22.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 24</div>
+<div class="level-field"><img alt="Level 24 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-23.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 25</div>
+<div class="level-field"><img alt="Level 25 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-24.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 26</div>
+<div class="level-field"><img alt="Level 26 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-25.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 27</div>
+<div class="level-field"><img alt="Level 27 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-26.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 28</div>
+<div class="level-field"><img alt="Level 28 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-27.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 29</div>
+<div class="level-field"><img alt="Level 29 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-28.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 30</div>
+<div class="level-field"><img alt="Level 30 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-29.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 31</div>
+<div class="level-field"><img alt="Level 31 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-30.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 32</div>
+<div class="level-field"><img alt="Level 32 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-31.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 33</div>
+<div class="level-field"><img alt="Level 33 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-32.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 34</div>
+<div class="level-field"><img alt="Level 34 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-33.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 35</div>
+<div class="level-field"><img alt="Level 35 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-34.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 36</div>
+<div class="level-field"><img alt="Level 36 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-35.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 37</div>
+<div class="level-field"><img alt="Level 37 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-36.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 38</div>
+<div class="level-field"><img alt="Level 38 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-37.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 39</div>
+<div class="level-field"><img alt="Level 39 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-38.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 40</div>
+<div class="level-field"><img alt="Level 40 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-39.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/wheel.png" alt="wheel" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 41</div>
+<div class="level-field"><img alt="Level 41 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-40.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 42</div>
+<div class="level-field"><img alt="Level 42 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-41.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 43</div>
+<div class="level-field"><img alt="Level 43 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-42.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 44</div>
+<div class="level-field"><img alt="Level 44 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-43.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 45</div>
+<div class="level-field"><img alt="Level 45 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-44.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 46</div>
+<div class="level-field"><img alt="Level 46 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-45.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 47</div>
+<div class="level-field"><img alt="Level 47 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-46.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 48</div>
+<div class="level-field"><img alt="Level 48 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-47.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 49</div>
+<div class="level-field"><img alt="Level 49 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-48.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 50</div>
+<div class="level-field"><img alt="Level 50 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-49.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;5</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 51</div>
+<div class="level-field"><img alt="Level 51 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-50.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 52</div>
+<div class="level-field"><img alt="Level 52 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-51.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 53</div>
+<div class="level-field"><img alt="Level 53 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-52.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 54</div>
+<div class="level-field"><img alt="Level 54 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-53.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 55</div>
+<div class="level-field"><img alt="Level 55 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-54.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 56</div>
+<div class="level-field"><img alt="Level 56 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-55.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 57</div>
+<div class="level-field"><img alt="Level 57 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-56.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 58</div>
+<div class="level-field"><img alt="Level 58 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-57.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 59</div>
+<div class="level-field"><img alt="Level 59 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-58.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 60</div>
+<div class="level-field"><img alt="Level 60 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-59.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 61</div>
+<div class="level-field"><img alt="Level 61 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-60.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 62</div>
+<div class="level-field"><img alt="Level 62 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-61.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 63</div>
+<div class="level-field"><img alt="Level 63 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-62.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 64</div>
+<div class="level-field"><img alt="Level 64 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-63.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 65</div>
+<div class="level-field"><img alt="Level 65 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-64.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 66</div>
+<div class="level-field"><img alt="Level 66 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-65.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 67</div>
+<div class="level-field"><img alt="Level 67 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-66.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 68</div>
+<div class="level-field"><img alt="Level 68 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-67.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;4</span><span class="pool-none">empty&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 69</div>
+<div class="level-field"><img alt="Level 69 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-68.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 70</div>
+<div class="level-field"><img alt="Level 70 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-69.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 71</div>
+<div class="level-field"><img alt="Level 71 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-70.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 72</div>
+<div class="level-field"><img alt="Level 72 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-71.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 73</div>
+<div class="level-field"><img alt="Level 73 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-72.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span><span class="pool-none">empty&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 74</div>
+<div class="level-field"><img alt="Level 74 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-73.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 75</div>
+<div class="level-field"><img alt="Level 75 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-74.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 76</div>
+<div class="level-field"><img alt="Level 76 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-75.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 77</div>
+<div class="level-field"><img alt="Level 77 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-76.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 78</div>
+<div class="level-field"><img alt="Level 78 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-77.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 79</div>
+<div class="level-field"><img alt="Level 79 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-78.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 80</div>
+<div class="level-field"><img alt="Level 80 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-79.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 81</div>
+<div class="level-field"><img alt="Level 81 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-80.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;6</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 82</div>
+<div class="level-field"><img alt="Level 82 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-81.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/warp_gate.png" alt="warp gate" width="24" height="24" />&#215;1</span><span class="pool-none">empty&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 83</div>
+<div class="level-field"><img alt="Level 83 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-82.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;5</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 84</div>
+<div class="level-field"><img alt="Level 84 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-83.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 85</div>
+<div class="level-field"><img alt="Level 85 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-84.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;3</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 86</div>
+<div class="level-field"><img alt="Level 86 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-85.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 87</div>
+<div class="level-field"><img alt="Level 87 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-86.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;4</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 88</div>
+<div class="level-field"><img alt="Level 88 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-87.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;3</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 89</div>
+<div class="level-field"><img alt="Level 89 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-88.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/gem_fly.png" alt="ball gem" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 90</div>
+<div class="level-field"><img alt="Level 90 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-89.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;1</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 91</div>
+<div class="level-field"><img alt="Level 91 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-90.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 92</div>
+<div class="level-field"><img alt="Level 92 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-91.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/visor.png" alt="visor" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 93</div>
+<div class="level-field"><img alt="Level 93 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-92.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 94</div>
+<div class="level-field"><img alt="Level 94 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-93.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-mortar-shell.png" alt="mortar shell" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-eye.png" alt="eye" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 95</div>
+<div class="level-field"><img alt="Level 95 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-94.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-cartwheel.png" alt="cartwheel" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/krakout-3-firework.png" alt="firework" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/bee.png" alt="bee" width="24" height="24" />&#215;1</span><span class="pool-item"><img class="pool-icon" src="images/udgs/h_rotor.png" alt="H-rotor" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 96</div>
+<div class="level-field"><img alt="Level 96 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-95.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/wheel.png" alt="wheel" width="24" height="24" />&#215;3</span><span class="pool-none">empty&#215;5</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 97</div>
+<div class="level-field"><img alt="Level 97 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-96.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/comet.png" alt="comet" width="24" height="24" />&#215;4</span><span class="pool-none">empty&#215;4</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 98</div>
+<div class="level-field"><img alt="Level 98 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-97.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/face_monster.png" alt="face monster" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hive.png" alt="hive" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/starburst.png" alt="starburst" width="24" height="24" />&#215;2</span><span class="pool-item"><img class="pool-icon" src="images/udgs/hockey_mask_armed.png" alt="hockey mask" width="24" height="24" />&#215;2</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 99</div>
+<div class="level-field"><img alt="Level 99 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-98.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/bowling_ball.png" alt="bowling ball" width="24" height="24" />&#215;8</span></div>
+</div>
+<div class="level-card">
+<div class="level-number">Level 100</div>
+<div class="level-field"><img alt="Level 100 brick field with its spawn cells outlined" src="images/levels-krakout-3/level-index-99.png" /></div>
+<div class="level-pool"><span class="pool-item"><img class="pool-icon" src="images/udgs/orb_hunt.png" alt="orb" width="24" height="24" />&#215;6</span><span class="pool-none">empty&#215;2</span></div>
+</div>
+</div>

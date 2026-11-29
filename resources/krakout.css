@@ -35,7 +35,7 @@
   --category-levels:           var(--green);
   --category-defects:          var(--red);
   --category-unused-resources: var(--yellow);
-  --category-krakout-ii:       var(--cyan);
+  --category-modifications:    var(--cyan);
   --category-glossary:         var(--cyan);
   --category-pokes:            var(--magenta);
   --category-ink:              var(--category-everything);
@@ -90,8 +90,8 @@ body.Defects,
 .link-card[href$="Defects.html"] { --category-ink: var(--category-defects); }
 body.UnusedResources,
 .link-card[href$="UnusedResources.html"] { --category-ink: var(--category-unused-resources); }
-body.krakout-ii,
-.link-card[href$="krakout-ii.html"] { --category-ink: var(--category-krakout-ii); }
+body:is(.krakout-ii, .krakout-3, .krakout-4, .krakout-5),
+.link-card:is([href$="krakout-ii.html"], [href$="krakout-3.html"], [href$="krakout-4.html"], [href$="krakout-5.html"]) { --category-ink: var(--category-modifications); }
 body.Glossary,
 .link-card[href$="reference/glossary.html"] { --category-ink: var(--category-glossary); }
 body.Pokes,
@@ -465,6 +465,16 @@ div.comments {
 
 .page-content table.default th { white-space: nowrap; }
 
+/* A before-and-after table: name and picture on the left, picture and name
+   mirrored on the right, so the two pictures of each row meet in the middle. */
+.page-content table.default.mirror { table-layout: fixed; }
+.page-content table.default.mirror th:first-child,
+.page-content table.default.mirror td:first-child { text-align: left; }
+.page-content table.default.mirror th:last-child,
+.page-content table.default.mirror td:last-child { text-align: right; }
+.page-content table.default.mirror td:nth-child(2),
+.page-content table.default.mirror td:nth-child(3) { text-align: center; }
+
 .page-content table.default :is(td, th).num { text-align: right; }
 
 .page-content th {
@@ -817,7 +827,7 @@ body.GameIndex footer { margin-top: 16px; }
   .page-content :where(table:not(.disassembly)) { display: block; overflow-x: auto; }
 }
 
-body:is(.Graphics, .Sound, .Levels, .krakout-ii, .Defects, .UnusedResources, .Glossary, .Pokes, .GameIndex) { --measure: 800px; }
+body:is(.Graphics, .Sound, .Levels, .krakout-ii, .krakout-3, .krakout-4, .krakout-5, .Defects, .UnusedResources, .Glossary, .Pokes, .GameIndex) { --measure: 800px; }
 body.UnusedResources { --measure: 900px; }
 
 /* A link up to a reading page names a section in English, so it keeps the

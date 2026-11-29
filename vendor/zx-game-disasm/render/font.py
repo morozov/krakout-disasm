@@ -5,14 +5,15 @@ Write a game's 8x8 character font as a TrueType font and a WOFF2 web font.
 The glyph for character code c is the 8 bytes at BASE + c*8, top row first, the
 layout of the Spectrum ROM font and of every font a game sets through CHARS.
 Each set pixel becomes one square of the outline, so the font draws the game's
-characters pixel for pixel at any multiple of 8 px. --double-height repeats
-each source row vertically, preserving the character width and advance.
+characters pixel for pixel at any multiple of 8 px. With --double-height each
+set pixel becomes one rectangle twice as tall. The character width and advance
+stay the same.
 
 Both files are byte-identical across runs.
 
 Usage:
     font.py IMAGE --org ORG --base BASE --first CODE --last CODE
-                  --family NAME --out STEM
+                  --family NAME [--id ID] [--double-height] --out STEM
 """
 
 import argparse
@@ -77,7 +78,7 @@ def main():
     parser.add_argument('--id', default=None,
                         help='the unique font identifier (default: FAMILY)')
     parser.add_argument('--double-height', action='store_true',
-                        help='repeat each glyph row vertically, preserving its width')
+                        help='draw each glyph row twice as tall, at the same width')
     parser.add_argument('--out', required=True,
                         help='output stem; writes STEM.ttf and STEM.woff2')
     args = parser.parse_args()

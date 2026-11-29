@@ -98,9 +98,12 @@ def mark_spawn_cells(img, data, index, footprint):
 
 
 def dash(i, length):
-    """True where a dashed edge of `length` pixels is lit at pixel `i`."""
-    assert length % 3 == 2, f"a {length} px edge cannot start and end on a dash"
-    return i % 3 != 2
+    """True where a dashed edge of `length` pixels is lit at pixel `i`.
+
+    The dashes run inward from both ends, so the edge starts and ends on a dash
+    whatever its length.
+    """
+    return min(i, length - 1 - i) % 3 != 2
 
 
 def shade(px, size, x, y):
