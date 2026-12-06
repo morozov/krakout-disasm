@@ -49,6 +49,12 @@ playfield can freeze, or the ball can fall into a loop it cannot leave on its ow
 <td>Bat on the right, bottom-left corner clear</td>
 </tr>
 <tr>
+<td><a href="#tow">Tow</a></td>
+<td>Ball B slides toward the bat on every frame after it takes ball A's place</td>
+<td>Bricks out of reach below top speed</td>
+<td>An orb that catches ball A while ball B is in play</td>
+</tr>
+<tr>
 <td><a href="#missed-clear">Missed clear</a></td>
 <td>No destructible bricks are left, but the level does not end</td>
 <td>Level held open</td>
@@ -189,6 +195,27 @@ until the #R$8BD0(next level starts).
 </div>
 
 <hgroup class="ref-head">
+<h2 class="ref-section" id="tow">Tow</h2>
+<p class="ref-deck">The orb's slide passes to ball B.</p>
+</hgroup>
+
+<video src="videos/defects/tow.mp4" width="512" height="384" controls playsinline preload="metadata"></video>
+
+<div class="paragraph">
+With two balls in play, an #R$D05B(orb) catches ball A and spits it out. The
+spat-out ball slides to the losing edge. Ball B #R$9FFF(takes its place), and
+the player loses no life. The new ball A wears the spat-out ball's sprite. The
+#R$9CB3(slide) moves it 5 pixels toward the bat on every frame.
+</div>
+
+<div class="paragraph">
+The orb never leaves its spit and #R$D0E3(arms the slide) again on every frame.
+The orb stays until the #R$A03E(last ball is lost) or the #R$8BD0(next level
+starts). If the slide carries the ball to the losing edge, the player loses a
+life and the tow ends.
+</div>
+
+<hgroup class="ref-head">
 <h2 class="ref-section" id="missed-clear">Missed clear</h2>
 <p class="ref-deck">Every destructible brick is gone, but the level plays on.</p>
 </hgroup>
@@ -232,8 +259,9 @@ then wears frames of the comet and then of the hive.
 </div>
 
 <div class="paragraph">
-The drift ends when the ball reaches the bat's losing edge. There the player
-#R$9FFF(loses the ball).
+With one ball in play, the drift ends when the ball reaches the bat's losing
+edge. There the player #R$9FFF(loses the ball). With two balls in play, the
+drift goes on, and the orb <a href="#tow">tows ball B</a>.
 </div>
 
 <hgroup class="ref-head">
