@@ -5,7 +5,7 @@ PageContent=#INCLUDE(KrakoutIIContent)
 <h2 class="ref-section" id="the-release">The release</h2>
 
 <div class="paragraph">
-Krakout II is a 1988 modification of this game by Firefly Software of Poland
+Krakout&nbsp;II is a 1988 modification of this game by Firefly Software of Poland
 (<a href="https://spectrumcomputing.co.uk/entry/35831/ZX-Spectrum/Krakout_II">ZXDB entry 35831</a>).
 </div>
 
@@ -17,7 +17,7 @@ or more, where this game skips one from Y 167.
 
 <h2 class="ref-section" id="loading-screen">Loading screen</h2>
 
-<img alt="Krakout II loading screen" src="images/krakout-ii-loading-screen.png" />
+<img alt="Krakout&nbsp;II loading screen" src="images/krakout-ii-loading-screen.png" />
 
 <h2 class="ref-section" id="the-texts">The texts</h2>
 
@@ -31,9 +31,9 @@ TABLE#
 <h2 class="ref-section" id="the-bricks">The bricks</h2>
 
 <div class="paragraph">
-Krakout II's levels place a brick design that this game's levels never place:
+Krakout&nbsp;II's levels place a brick design that this game's levels never place:
 the angry face, in every ink. Its tiles and colors come from this game's
-#R$921A(tile-glyph groups) and #R$9191(brick attributes), which Krakout II
+#R$921A(tile-glyph groups) and #R$9191(brick attributes), which Krakout&nbsp;II
 leaves unchanged.
 </div>
 

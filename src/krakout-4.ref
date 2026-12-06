@@ -5,14 +5,14 @@ PageContent=#INCLUDE(Krakout4Content)
 <h2 class="ref-section" id="the-release">The release</h2>
 
 <div class="paragraph">
-Krakout 4 is a 1994 modification of this game by G.R. of Belarus
+Krakout&nbsp;4 is a 1994 modification of this game by G.R. of Belarus
 (<a href="https://spectrumcomputing.co.uk/entry/35833/ZX-Spectrum/Krakout_4">ZXDB entry 35833</a>).
 </div>
 
 <div class="paragraph">
 Its #R$6754(level layouts) differ from this game's.
 #R$B9D2(The routine that draws the object pool) carries the one-byte change of
-#LINK(krakout-ii#the-release)(Krakout II).
+#LINK(krakout-ii#the-release)(Krakout&nbsp;II).
 </div>
 
 <h2 class="ref-section" id="level-by-level">Level by level</h2>

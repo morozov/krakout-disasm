@@ -89,10 +89,10 @@ GameStatusBuffer=Game status
 Graphics=Graphics
 Sound=Sound
 Levels=The level set
-krakout-ii=Krakout <img class="brand-ii" src="images/krakout-ii-icon.png" alt="II" />
-krakout-3=Krakout 3
-krakout-4=Krakout 4
-krakout-5=Krakout 5
+krakout-ii=Krakout&nbsp;<img class="brand-ii" src="images/krakout-ii-icon.png" alt="II" />
+krakout-3=Krakout&nbsp;3
+krakout-4=Krakout&nbsp;4
+krakout-5=Krakout&nbsp;5
 Glossary=Glossary
 Pokes=Pokes
 Defects=Known defects
@@ -111,10 +111,10 @@ GameStatusBuffer=Game status
 Graphics=Game graphics
 Sound=Sound
 Levels=The level set
-krakout-ii=Krakout <img class="brand-ii" src="images/krakout-ii-icon.png" alt="II" />
-krakout-3=Krakout 3
-krakout-4=Krakout 4
-krakout-5=Krakout 5
+krakout-ii=Krakout&nbsp;<img class="brand-ii" src="images/krakout-ii-icon.png" alt="II" />
+krakout-3=Krakout&nbsp;3
+krakout-4=Krakout&nbsp;4
+krakout-5=Krakout&nbsp;5
 Glossary=Glossary of terms
 Pokes=Pokes
 Defects=Known defects

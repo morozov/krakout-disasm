@@ -5,7 +5,7 @@ PageContent=#INCLUDE(Krakout3Content)
 <h2 class="ref-section" id="the-release">The release</h2>
 
 <div class="paragraph">
-Krakout 3 is a 1993 modification of this game by WLD/Belozersky of Russia
+Krakout&nbsp;3 is a 1993 modification of this game by WLD/Belozersky of Russia
 (<a href="https://spectrumcomputing.co.uk/entry/35832/ZX-Spectrum/Krakout_3">ZXDB entry 35832</a>).
 </div>
 
@@ -13,7 +13,7 @@ Krakout 3 is a 1993 modification of this game by WLD/Belozersky of Russia
 Its #R$6754(level layouts), #R$86F8(spawn cells) and #R$8888(wave scripts) differ
 from this game's. So do the pictures of some of its bricks and inhabitants.
 #R$B9D2(The routine that draws the object pool) carries the one-byte change of
-#LINK(krakout-ii#the-release)(Krakout II).
+#LINK(krakout-ii#the-release)(Krakout&nbsp;II).
 </div>
 
 #PUSHS #INCLUDE(krakout-3-overlay)
@@ -51,19 +51,19 @@ from this game's. So do the pictures of some of its bricks and inhabitants.
 <h2 class="ref-section" id="the-bricks">The bricks</h2>
 
 <div class="paragraph">
-Krakout 3 draws these brick designs with tile glyphs of its own. The slot codes,
+Krakout&nbsp;3 draws these brick designs with tile glyphs of its own. The slot codes,
 the #R$9191(colors) and the #R$AB1B(durability classes) stay as in this game, with
 one color changed. The ornate brick in blue ink becomes black ink on black paper.
 </div>
 
 <div class="paragraph">
 Only one group of the plain solid bricks takes a new face. The prize bricks and
-the other plain solid bricks keep this game's solid face, so in Krakout 3 they
+the other plain solid bricks keep this game's solid face, so in Krakout&nbsp;3 they
 look different from that group.
 </div>
 
 #UDGTABLE(default)
-{ =h Design | =h Slot codes | =h Krakout | =h Krakout 3 }
+{ =h Design | =h Slot codes | =h Krakout | =h Krakout&nbsp;3 }
 { solid, plain | $4A–$50 | #UDGARRAY2,69,3,tindex=1,alpha=0($DDB0;$DDB8;$DDC0;$DE60)(krakout-3-was-brick-solid) | #FRAMES(krakout-3-brick-solid)(krakout-3-brick-solid) }
 { window | $51–$57 | #UDGARRAY2,65,3,tindex=1,alpha=0($DDC8;$DDD0;$DDD8;$DDE0)(krakout-3-was-brick-window) | #FRAMES(krakout-3-brick-window)(krakout-3-brick-window) }
 { rounded | $58–$5E | #UDGARRAY2,66,3,tindex=1,alpha=0($DDE8;$DDF0;$DDF8;$DE00)(krakout-3-was-brick-rounded) | #FRAMES(krakout-3-brick-rounded)(krakout-3-brick-rounded) }
@@ -86,7 +86,7 @@ playfield also have glyphs of their own:
 </div>
 
 #UDGTABLE(default)
-{ =h Picture | =h Krakout | =h Krakout 3 }
+{ =h Picture | =h Krakout | =h Krakout&nbsp;3 }
 { slow-ball prize | <img alt="slow ball" src="images/udgs/slowball.png" /> | #FRAMES(krakout-3-slowball-0,6;krakout-3-slowball-1,6;krakout-3-slowball-2,6;krakout-3-slowball-3,6)(krakout-3-slowball) }
 { top-left corner | <img alt="top-left corner" src="images/udgs/corner_tl.png" /> | #FRAMES(krakout-3-corner)(krakout-3-corner) }
 TABLE#
@@ -94,18 +94,18 @@ TABLE#
 <h2 class="ref-section" id="the-inhabitants">The inhabitants</h2>
 
 <div class="paragraph">
-Krakout 3 redraws the sprites of some of this game's inhabitants as new
+Krakout&nbsp;3 redraws the sprites of some of this game's inhabitants as new
 inhabitants. Each new inhabitant behaves as the inhabitant it replaces. The
 firework, the cartwheel and the eye also play #R$9564(frame sequences) of their own.
 </div>
 
 <div class="paragraph">
-The cartwheel replaces the UFO. Krakout 3's wave scripts spawn it, while this
+The cartwheel replaces the UFO. Krakout&nbsp;3's wave scripts spawn it, while this
 game's wave scripts #LINK(UnusedResources#ufo)(never spawn the UFO).
 </div>
 
 #UDGTABLE(default mirror)
-{ =h,c2 Krakout | =h,c2 Krakout 3 }
+{ =h,c2 Krakout | =h,c2 Krakout&nbsp;3 }
 { #LINK(Graphics#obj-diamond)(diamond) | <img alt="diamond" src="images/udgs/diamond.png" /> | #FRAMES(krakout-3-firework-1,4;krakout-3-firework-2,4;krakout-3-firework-3,4;krakout-3-firework-4,4)(krakout-3-firework) | firework }
 { #LINK(Graphics#obj-ufo)(UFO) | <img alt="UFO" src="images/udgs/ufo.png" /> | #FRAMES(krakout-3-cartwheel-1,4;krakout-3-cartwheel-2,4)(krakout-3-cartwheel) | cartwheel }
 { #LINK(Graphics#obj-capsule)(capsule) | <img alt="capsule" src="images/udgs/capsule.png" /> | #FRAMES(krakout-3-mortar-shell-1,8;krakout-3-mortar-shell-2,8;krakout-3-mortar-shell-3,8;krakout-3-mortar-shell-4,8)(krakout-3-mortar-shell) | mortar shell }
@@ -116,7 +116,7 @@ TABLE#
 
 <div class="paragraph">
 One card per level, in level order, set as on the #LINK(Levels)(level set)
-page. The level pictures use Krakout 3's brick glyphs, and the icons its
+page. The level pictures use Krakout&nbsp;3's brick glyphs, and the icons its
 inhabitants.
 </div>
 

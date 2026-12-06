@@ -5,20 +5,20 @@ PageContent=#INCLUDE(Krakout5Content)
 <h2 class="ref-section" id="the-release">The release</h2>
 
 <div class="paragraph">
-Krakout 5 is a 1996 modification of this game by M.R. Software of Russia
+Krakout&nbsp;5 is a 1996 modification of this game by M.R. Software of Russia
 (<a href="https://spectrumcomputing.co.uk/entry/35834/ZX-Spectrum/Krakout_5">ZXDB entry 35834</a>).
 </div>
 
 <div class="paragraph">
 Its #R$6754(level layouts), #R$86F8(spawn cells) and #R$8888(wave scripts) differ
 from this game's. #R$B9D2(The routine that draws the object pool) carries the
-one-byte change of #LINK(krakout-ii#the-release)(Krakout II).
+one-byte change of #LINK(krakout-ii#the-release)(Krakout&nbsp;II).
 </div>
 
 <h2 class="ref-section" id="the-inhabitants">The inhabitants</h2>
 
 <div class="paragraph">
-Krakout 5's wave scripts spawn the UFO, which this game's
+Krakout&nbsp;5's wave scripts spawn the UFO, which this game's
 #LINK(UnusedResources#ufo)(never spawns).
 </div>
 
