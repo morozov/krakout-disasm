@@ -18,6 +18,9 @@ from collections import Counter
 
 ORG = 0x4000
 WAVE_SCRIPTS = 0x8888    # 8 bytes per level index
+LEVEL_LAYOUTS = 0x6754   # 81 bytes per level index
+BRICK_ATTRS = 0x9191     # one attribute byte per slot code
+CELLS = 81
 LEVELS = 100
 SLOTS = 8
 
@@ -60,6 +63,16 @@ def pool(script, icons, names):
     return "".join(items)
 
 
+def has_hidden_bricks(data, index):
+    """True when the level places a brick whose ink equals its paper."""
+    base = LEVEL_LAYOUTS - ORG + index * CELLS
+    for code in data[base:base + CELLS]:
+        attr = data[BRICK_ATTRS - ORG + code]
+        if code and attr & 7 == (attr >> 3) & 7:
+            return True
+    return False
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit("usage: level_cards.py IMAGE RENDER_DIR [TYPE=ICON[:NAME] ...]")
@@ -79,11 +92,13 @@ def main():
     for index in range(LEVELS):
         base = WAVE_SCRIPTS - ORG + index * SLOTS
         number = index + 1
+        marks = ("with its invisible bricks marked and its spawn cells outlined"
+                 if has_hidden_bricks(data, index) else "with its spawn cells outlined")
         lines += [
             '<div class="level-card">',
             f'<div class="level-number">Level {number}</div>',
-            f'<div class="level-field"><img alt="Level {number} brick field with its '
-            f'spawn cells outlined" src="{render_dir}/level-index-{index:02d}.png" /></div>',
+            f'<div class="level-field"><img alt="Level {number} brick field {marks}" '
+            f'src="{render_dir}/level-index-{index:02d}.png" /></div>',
             f'<div class="level-pool">{pool(data[base:base + SLOTS], icons, names)}</div>',
             '</div>',
         ]

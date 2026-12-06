@@ -5,6 +5,12 @@ Usage: render_levels.py IMAGE OUTDIR. IMAGE is a program image based at $4000.
 
 Writes OUTDIR/level-index-NN.png for level index NN, 0-99, with the bat on the
 right. Level index NN is LEVEL NN+1 on the first lap.
+
+A brick whose ink equals its paper is invisible in play. Over the box of its
+glyph, its cell holds a HIDDEN_BORDER frame around a HIDDEN_FILL checkerboard of
+HIDDEN_RUNS x HIDDEN_RUNS fields.
+OUTDIR/invisible-brick-CC.png holds that cell alone for the page's key. CC is
+the brick's slot code in lower-case hex.
 """
 
 import os
@@ -28,6 +34,11 @@ MARGIN = 1               # transparent pixels around the field
 NORMAL, BRIGHT = 0xCD, 0xFF
 
 SPAWN_MARK = (0xFF, 0xFF, 0xFF, 0xFF)
+# The colors of the cell of a brick whose ink equals its paper. The player cannot
+# see such a brick. No Spectrum color and no site color is either of these blues.
+HIDDEN_BORDER = (0x00, 0xA0, 0xF8, 0xFF)   # the one-pixel frame, sky blue
+HIDDEN_FILL = (0x00, 0x50, 0x7C, 0xFF)     # the checkerboard inside it, dark blue
+HIDDEN_RUNS = 5           # fields per row and per column of that checkerboard
 SHADE = 35                # percent of a pixel's brightness left beside the outline
 
 
@@ -39,6 +50,50 @@ def zx_rgb(index, bright):
         level if index & 4 else 0,   # green
         level if index & 1 else 0,   # blue
     )
+
+
+def is_hidden(attr):
+    """True when an attribute's ink equals its paper."""
+    return attr & 7 == (attr >> 3) & 7
+
+
+def hidden_cell(box):
+    """Return the 16x16 image of an invisible brick's cell: a one-pixel frame
+    around a checkerboard, over the brick's own box (left, top, right, bottom,
+    right and bottom exclusive). The gap around the box keeps neighboring
+    cells apart, as it does for visible bricks."""
+    side = 8 * CELL_TILES
+    left, top, right, bottom = box
+    img = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    px = img.load()
+    columns = field_index(right - left - 2)
+    rows = field_index(bottom - top - 2)
+    for y in range(top, bottom):
+        for x in range(left, right):
+            if x in (left, right - 1) or y in (top, bottom - 1):
+                px[x, y] = HIDDEN_BORDER
+            elif (columns[x - left - 1] + rows[y - top - 1]) % 2 == 0:
+                px[x, y] = HIDDEN_FILL
+    return img
+
+
+def field_index(length):
+    """Return, for each of `length` pixels, the checkerboard field it falls in.
+
+    The pixels split into HIDDEN_RUNS fields that differ by at most one pixel.
+    An odd remainder widens the middle field. The rest of the remainder widens
+    mirrored pairs beside the middle, so the board is symmetric. HIDDEN_RUNS is
+    odd, so the corner fields all take HIDDEN_FILL.
+    """
+    widths = [length // HIDDEN_RUNS] * HIDDEN_RUNS
+    middle = HIDDEN_RUNS // 2
+    extra = length % HIDDEN_RUNS
+    if extra % 2:
+        widths[middle] += 1
+    for step in range(1, extra // 2 + 1):
+        widths[middle - step] += 1
+        widths[middle + step] += 1
+    return [field for field, width in enumerate(widths) for _ in range(width)]
 
 
 def cell_image(data, code):
@@ -59,6 +114,8 @@ def cell_image(data, code):
         for r, byte in enumerate(glyph):
             for c in range(8):
                 px[tx + c, ty + r] = ink if byte & (1 << (7 - c)) else paper
+    if is_hidden(attr):
+        return hidden_cell(img.getchannel("A").getbbox())
     return img
 
 
@@ -142,12 +199,17 @@ def main():
         codes.update(data[base:base + GRID * GRID])
     cells = {code: cell_image(data, code) for code in codes}
 
-    # The union of the lit pixels of every placed slot code, as (left, top,
-    # right, bottom) with right and bottom exclusive.
-    boxes = [img.getchannel("A").getbbox() for img in cells.values()]
+    # The union of the lit pixels of every placed visible slot code, as (left,
+    # top, right, bottom) with right and bottom exclusive.
+    boxes = [img.getchannel("A").getbbox() for code, img in cells.items()
+             if not is_hidden(data[BRICK_ATTRS - ORG + code])]
     boxes = [box for box in boxes if box]
     footprint = (min(b[0] for b in boxes), min(b[1] for b in boxes),
                  max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+    for code in sorted(codes):
+        if is_hidden(data[BRICK_ATTRS - ORG + code]):
+            cells[code].save(os.path.join(outdir, f"invisible-brick-{code:02x}.png"))
 
     for index in range(LEVELS):
         img = level_image(data, index, cells, footprint)
